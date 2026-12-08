@@ -1,6 +1,6 @@
 # LunarHome – Lịch âm Việt Nam cá nhân (Android, .NET MAUI)
 
-Ứng dụng lịch âm Việt Nam offline với **widget màn hình chính** phong cách Liquid Glass, dành cho OPPO Reno 15 (ColorOS 17 / Android 16).
+Ứng dụng lịch âm Việt Nam offline với **widget màn hình chính** phong cách Liquid Glass, dành cho ColorOS 17 / Android 16.
 
 ## Công nghệ đã chọn
 - **.NET 10.0.402 SDK + workload `maui-android`** (MAUI 10.x, target `net10.0-android`, min SDK 26, target SDK 36). Đây là bản đang được hỗ trợ; không hạ cấp.
