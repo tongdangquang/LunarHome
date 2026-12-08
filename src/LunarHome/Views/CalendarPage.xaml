@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LunarHome.Controls"
+             xmlns:vm="clr-namespace:LunarHome.ViewModels"
+             x:Class="LunarHome.Views.CalendarPage"
+             x:DataType="vm:CalendarViewModel">
+
+    <Grid>
+        <controls:AuroraBackground />
+
+        <Grid SafeAreaEdges="Container" RowDefinitions="*,Auto">
+            <ScrollView Grid.Row="0">
+                <VerticalStackLayout x:Name="Root" Padding="{StaticResource PagePadding}" Spacing="14">
+
+                    <!-- Header: month title + navigation -->
+                    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6" Margin="4,4,4,0">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding MonthTitle}" Style="{StaticResource TitleLabel}"
+                               FontSize="24" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                        <Button Grid.Row="0" Grid.Column="1" Text="‹" FontSize="22" Padding="0" WidthRequest="40"
+                                Command="{Binding PreviousMonthCommand}" />
+                        <Button Grid.Row="0" Grid.Column="2" Text="›" FontSize="22" Padding="0" WidthRequest="40"
+                                Command="{Binding NextMonthCommand}" />
+                        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding LunarRangeLine}"
+                               Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                        <Button Grid.Row="1" Grid.Column="2" Text="Hôm nay" Command="{Binding GoToTodayCommand}"
+                                HeightRequest="32" FontSize="12" Padding="12,0" />
+                    </Grid>
+                    <!-- Month glass panel -->
+                    <controls:GlassCard x:Name="MonthCard" Padding="8,14,8,10">
+                        <controls:GlassCard.GestureRecognizers>
+                            <SwipeGestureRecognizer Direction="Left" Command="{Binding NextMonthCommand}" />
+                            <SwipeGestureRecognizer Direction="Right" Command="{Binding PreviousMonthCommand}" />
+                        </controls:GlassCard.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                <Label Grid.Column="0" Text="T2" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="T3" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="2" Text="T4" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="3" Text="T5" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="4" Text="T6" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="5" Text="T7" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="6" Text="CN" Style="{StaticResource CaptionLabel}" TextColor="{StaticResource Lavender}" HorizontalTextAlignment="Center" />
+                            </Grid>
+
+                            <FlexLayout x:Name="DayGrid" Wrap="Wrap" Direction="Row" JustifyContent="Start"
+                                        BindableLayout.ItemsSource="{Binding Cells}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DayCellViewModel">
+                                        <Grid FlexLayout.Basis="14.28%" HeightRequest="58" Padding="2">
+                                            <Border StrokeThickness="0" Background="Transparent">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="18" />
+                                                </Border.StrokeShape>
+                                                <Border.Triggers>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource GlassSelectedBrush}" />
+                                                        <Setter Property="Stroke" Value="{StaticResource GlassStrokeBrush}" />
+                                                        <Setter Property="StrokeThickness" Value="1" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsToday}" Value="True">
+                                                        <Setter Property="Stroke" Value="{StaticResource Aqua}" />
+                                                        <Setter Property="StrokeThickness" Value="1.5" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
+                                                <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                                    <Label Text="{Binding SolarText}" HorizontalTextAlignment="Center"
+                                                           FontFamily="OpenSansSemibold" FontSize="17">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsSunday}" Value="True">
+                                                                <Setter Property="TextColor" Value="{StaticResource Lavender}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsHoliday}" Value="True">
+                                                                <Setter Property="TextColor" Value="{StaticResource Lavender}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsOtherMonth}" Value="True">
+                                                                <Setter Property="Opacity" Value="0.35" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter Property="TextColor" Value="{StaticResource MidnightBlue}" />
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                    <Label Text="{Binding LunarText}" HorizontalTextAlignment="Center" FontSize="11"
+                                                           TextColor="{StaticResource TextTertiary}">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsSpecialLunar}" Value="True">
+                                                                <Setter Property="TextColor" Value="{StaticResource Aqua}" />
+                                                                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsOtherMonth}" Value="True">
+                                                                <Setter Property="Opacity" Value="0.35" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter Property="TextColor" Value="#0A5A66" />
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                    <BoxView HeightRequest="4" WidthRequest="4" CornerRadius="2" HorizontalOptions="Center"
+                                                             Color="{StaticResource Lavender}" Opacity="{Binding EventDotOpacity}" Margin="0,1,0,0" />
+                                                </VerticalStackLayout>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDayTapped" />
+                                                </Border.GestureRecognizers>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+
+                    <!-- Selected day summary -->
+                    <controls:GlassCard x:Name="SummaryCard">
+                        <controls:GlassCard.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenDetailCommand}" />
+                        </controls:GlassCard.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" WidthRequest="96">
+                                <Label Text="{Binding Selected.LunarDay}" Style="{StaticResource DisplayLabel}"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Text="âm lịch" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="{Binding Selected.WeekdayLine}" Style="{StaticResource HeadlineLabel}" />
+                                <Label Text="{Binding Selected.SolarLine}" Style="{StaticResource BodyLabel}" />
+                                <Label Text="{Binding Selected.LunarMonthLine}" Style="{StaticResource BodyLabel}" />
+                                <Label Text="{Binding Selected.DayCanChi, StringFormat='Ngày {0}'}" Style="{StaticResource CaptionLabel}" />
+                                <Label Text="{Binding Selected.EventLine}" TextColor="{StaticResource Lavender}" FontSize="13"
+                                       IsVisible="{Binding Selected.HasEvent}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" VerticalOptions="Center" TextColor="{StaticResource TextTertiary}" />
+                        </Grid>
+                    </controls:GlassCard>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <controls:GlassTabBar Grid.Row="1" SelectedIndex="0" Margin="0,0,0,12" />
+        </Grid>
+    </Grid>
+</ContentPage>
+
+

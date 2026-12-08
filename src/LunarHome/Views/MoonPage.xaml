@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LunarHome.Controls"
+             xmlns:vm="clr-namespace:LunarHome.ViewModels"
+             x:Class="LunarHome.Views.MoonPage"
+             x:DataType="vm:MoonViewModel">
+
+    <Grid>
+        <controls:AuroraBackground />
+        <Grid SafeAreaEdges="Container" RowDefinitions="*,Auto">
+            <ScrollView Grid.Row="0">
+                <VerticalStackLayout x:Name="Root" Padding="{StaticResource PagePadding}" Spacing="14">
+                    <Label Text="Mặt trăng" Style="{StaticResource TitleLabel}" Margin="4,4,4,0" />
+
+                    <controls:GlassCard>
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <controls:MoonView Elongation="{Binding Elongation}" PixelSize="560" WidthRequest="240" HeightRequest="240" HorizontalOptions="Center" />
+                            <Label Text="{Binding PhaseName}" Style="{StaticResource HeadlineLabel}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding IlluminationText}" Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding AgeText}" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+
+                    <Label Text="CÁC PHA SẮP TỚI" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                    <controls:GlassCard Padding="8,4">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Upcoming}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:UpcomingPhase">
+                                    <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12" Padding="10,8">
+                                        <controls:MoonView Elongation="{Binding Elongation}" PixelSize="120" WidthRequest="46" HeightRequest="46" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding When}" Style="{StaticResource BodyLabel}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+                    <Label Text="Tính offline từ vị trí Mặt Trăng và Mặt Trời (sai số khoảng ±1 giờ), giờ UTC+7." Style="{StaticResource CaptionLabel}" Margin="8,-6,8,0" />
+                </VerticalStackLayout>
+            </ScrollView>
+            <controls:GlassTabBar Grid.Row="1" SelectedIndex="1" Margin="0,0,0,12" />
+        </Grid>
+    </Grid>
+</ContentPage>

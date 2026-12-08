@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<controls:GlassCard xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:controls="clr-namespace:LunarHome.Controls"
+                    x:Class="LunarHome.Controls.GlassTabBar"
+                    CornerRadius="30"
+                    Padding="8"
+                    HorizontalOptions="Center"
+                    HeightRequest="64">
+    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6" WidthRequest="300">
+        <Border x:Name="Tab0" Grid.Column="0" Style="{StaticResource GlassChip}" Padding="0" StrokeThickness="0" Background="Transparent">
+            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTab0" /></Border.GestureRecognizers>
+            <Label x:Name="Label0" Text="Lịch" HorizontalOptions="Center" VerticalOptions="Center" FontFamily="OpenSansSemibold" />
+        </Border>
+        <Border x:Name="Tab1" Grid.Column="1" Style="{StaticResource GlassChip}" Padding="0" StrokeThickness="0" Background="Transparent">
+            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTab1" /></Border.GestureRecognizers>
+            <Label x:Name="Label1" Text="Trăng" HorizontalOptions="Center" VerticalOptions="Center" FontFamily="OpenSansSemibold" />
+        </Border>
+        <Border x:Name="Tab2" Grid.Column="2" Style="{StaticResource GlassChip}" Padding="0" StrokeThickness="0" Background="Transparent">
+            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTab2" /></Border.GestureRecognizers>
+            <Label x:Name="Label2" Text="Cài đặt" HorizontalOptions="Center" VerticalOptions="Center" FontFamily="OpenSansSemibold" />
+        </Border>
+    </Grid>
+</controls:GlassCard>

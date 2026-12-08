@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============ LIQUID GLASS · DESIGN TOKENS (light / pearl-white page) ============ -->
+
+    <!-- Palette -->
+    <Color x:Key="MidnightBlue">#0B2447</Color>
+    <Color x:Key="DeepNavy">#10243A</Color>
+    <Color x:Key="Emerald">#087F83</Color>
+    <Color x:Key="Aqua">#0A8F94</Color>          <!-- deeper teal so accent text reads on white -->
+    <Color x:Key="Lavender">#6C58D0</Color>      <!-- deeper violet for the same reason -->
+    <Color x:Key="FrostWhite">#DCEBFA</Color>
+    <Color x:Key="PageBackground">#F4F8FD</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#0B2447</Color>
+    <Color x:Key="TextSecondary">#45607E</Color>
+    <Color x:Key="TextTertiary">#7C8FA6</Color>
+
+    <!-- Glass tints -->
+    <Color x:Key="GlassHighlight">#38FFFFFF</Color>
+    <Color x:Key="GlassMid">#14FFFFFF</Color>
+    <Color x:Key="GlassLow">#0AFFFFFF</Color>
+    <Color x:Key="GlassEdgeBright">#66FFFFFF</Color>
+    <Color x:Key="GlassEdgeSoft">#14FFFFFF</Color>
+    <Color x:Key="AquaGlow">#4063D9C6</Color>
+    <Color x:Key="LavenderGlow">#409D8AE8</Color>
+    <Color x:Key="GlassShadow">#2E3F6FA0</Color>
+    <Color x:Key="GlassHairline">#4D9FB8D4</Color>
+
+    <!-- Brushes -->
+    <LinearGradientBrush x:Key="PageBackgroundBrush" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#F8FBFF" Offset="0.0" />
+        <GradientStop Color="#EAF2FB" Offset="0.55" />
+        <GradientStop Color="#F2EFFC" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Frosted white glass: bright body that is slightly cooler at the bottom-right -->
+    <LinearGradientBrush x:Key="GlassFillBrush" StartPoint="0,0" EndPoint="0.35,1">
+        <GradientStop Color="#D9FFFFFF" Offset="0.0" />
+        <GradientStop Color="#A6FFFFFF" Offset="0.4" />
+        <GradientStop Color="#8CF0F7FF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Luminous edge: white where the light hits, a cool hairline elsewhere so the glass stays visible on white -->
+    <LinearGradientBrush x:Key="GlassStrokeBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFFFFFFF" Offset="0.0" />
+        <GradientStop Color="#559FB8D4" Offset="0.5" />
+        <GradientStop Color="#E6FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Selected pill: pale aqua glass (dark text) -->
+    <LinearGradientBrush x:Key="GlassSelectedBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F0B6F1E6" Offset="0.0" />
+        <GradientStop Color="#F0C6DDF8" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AquaLavenderBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#0A8F94" Offset="0.0" />
+        <GradientStop Color="#6C58D0" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Metrics -->
+    <x:Double x:Key="RadiusCard">28</x:Double>
+    <x:Double x:Key="RadiusCell">18</x:Double>
+    <x:Double x:Key="SpaceS">8</x:Double>
+    <x:Double x:Key="SpaceM">14</x:Double>
+    <x:Double x:Key="SpaceL">20</x:Double>
+    <Thickness x:Key="PagePadding">16,8,16,24</Thickness>
+
+</ResourceDictionary>

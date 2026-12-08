@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LunarHome.Controls"
+             xmlns:vm="clr-namespace:LunarHome.ViewModels"
+             xmlns:enums="clr-namespace:LunarHome.Core.Enums;assembly=LunarHome.Core"
+             x:Class="LunarHome.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel">
+
+    <Grid>
+        <controls:AuroraBackground />
+        <Grid SafeAreaEdges="Container" RowDefinitions="*,Auto">
+            <ScrollView Grid.Row="0">
+                <VerticalStackLayout x:Name="Root" Padding="{StaticResource PagePadding}" Spacing="14">
+                    <Label Text="Cài đặt" Style="{StaticResource TitleLabel}" Margin="4,4,4,0" />
+
+                    <Label Text="THÔNG TIN TRÊN WIDGET" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                    <controls:GlassCard Padding="18,6">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Tháng âm lịch" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowLunarMonth}" /></Grid>
+                            <BoxView Style="{StaticResource GlassDivider}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Ngày dương lịch" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowGregorianDate}" /></Grid>
+                            <BoxView Style="{StaticResource GlassDivider}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Thứ trong tuần" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowWeekday}" /></Grid>
+                            <BoxView Style="{StaticResource GlassDivider}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Can Chi" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowCanChi}" /></Grid>
+                            <BoxView Style="{StaticResource GlassDivider}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Pha trăng" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowMoonPhase}" /></Grid>
+                            <BoxView Style="{StaticResource GlassDivider}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Tiết khí / ngày lễ" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowSolarTerm}" /></Grid>
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+
+                    <Label Text="ĐỊNH DẠNG NGÀY" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                    <controls:GlassCard>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Dương lịch" Style="{StaticResource BodyLabel}" />
+                            <Picker ItemsSource="{Binding GregorianFormats}" ItemDisplayBinding="{Binding Label, x:DataType=vm:Option(enums:GregorianDateFormat)}"
+                                    SelectedItem="{Binding SelectedGregorianFormat}" TextColor="{StaticResource TextPrimary}" TitleColor="{StaticResource TextTertiary}" />
+                            <Label Text="Âm lịch" Style="{StaticResource BodyLabel}" Margin="0,8,0,0" />
+                            <Picker ItemsSource="{Binding LunarFormats}" ItemDisplayBinding="{Binding Label, x:DataType=vm:Option(enums:LunarDateFormat)}"
+                                    SelectedItem="{Binding SelectedLunarFormat}" TextColor="{StaticResource TextPrimary}" TitleColor="{StaticResource TextTertiary}" />
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+
+                    <Label Text="GIAO DIỆN WIDGET" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                    <controls:GlassCard>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Kiểu nền" Style="{StaticResource BodyLabel}" />
+                            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" x:Name="SwatchGlass" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#CFE3F5" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Glass}" /></Border.GestureRecognizers>
+                                </Border>
+                                <Border Grid.Column="1" x:Name="Swatch0" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#063A58" Offset="0" /><GradientStop Color="#087F83" Offset="0.55" /><GradientStop Color="#9D8AE8" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Aurora}" /></Border.GestureRecognizers>
+                                </Border>
+                                <Border Grid.Column="2" x:Name="Swatch1" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#071A35" Offset="0" /><GradientStop Color="#10243A" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Midnight}" /></Border.GestureRecognizers>
+                                </Border>
+                                <Border Grid.Column="3" x:Name="Swatch2" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#06403F" Offset="0" /><GradientStop Color="#087F83" Offset="0.6" /><GradientStop Color="#63D9C6" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Emerald}" /></Border.GestureRecognizers>
+                                </Border>
+                                <Border Grid.Column="4" x:Name="Swatch3" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1B1646" Offset="0" /><GradientStop Color="#5A47B8" Offset="0.6" /><GradientStop Color="#9D8AE8" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Lavender}" /></Border.GestureRecognizers>
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding OpacityLabel}" Style="{StaticResource BodyLabel}" Margin="0,8,0,0" />
+                            <Slider Minimum="40" Maximum="100" Value="{Binding OpacityPercent}" />
+                        </VerticalStackLayout>
+                    </controls:GlassCard>
+                    <Label Text="Thay đổi được lưu tự động và áp dụng ngay cho widget trên màn hình chính." Style="{StaticResource CaptionLabel}" Margin="8,-6,8,0" />
+                </VerticalStackLayout>
+            </ScrollView>
+            <controls:GlassTabBar Grid.Row="1" SelectedIndex="2" Margin="0,0,0,12" />
+        </Grid>
+    </Grid>
+</ContentPage>

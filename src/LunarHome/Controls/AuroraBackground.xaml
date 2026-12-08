@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Pearl-white backdrop: pale gradient + three soft pastel light pools (no blur, no animation => cheap on CPU-rendered devices).
+     The pools give the white glass something to refract so the cards stay readable. -->
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      x:Class="LunarHome.Controls.AuroraBackground"
+      Background="{StaticResource PageBackgroundBrush}"
+      InputTransparent="True"
+      IsClippedToBounds="True">
+
+    <Ellipse WidthRequest="520" HeightRequest="520" HorizontalOptions="Start" VerticalOptions="Start"
+             TranslationX="-200" TranslationY="-170">
+        <Ellipse.Fill>
+            <RadialGradientBrush Center="0.5,0.5" Radius="0.5">
+                <GradientStop Color="#6663D9C6" Offset="0.0" />
+                <GradientStop Color="#2E63D9C6" Offset="0.5" />
+                <GradientStop Color="#0063D9C6" Offset="1.0" />
+            </RadialGradientBrush>
+        </Ellipse.Fill>
+    </Ellipse>
+
+    <Ellipse WidthRequest="560" HeightRequest="560" HorizontalOptions="End" VerticalOptions="Center"
+             TranslationX="260" TranslationY="40">
+        <Ellipse.Fill>
+            <RadialGradientBrush Center="0.5,0.5" Radius="0.5">
+                <GradientStop Color="#5CB4A5F2" Offset="0.0" />
+                <GradientStop Color="#2AB4A5F2" Offset="0.5" />
+                <GradientStop Color="#00B4A5F2" Offset="1.0" />
+            </RadialGradientBrush>
+        </Ellipse.Fill>
+    </Ellipse>
+
+    <Ellipse WidthRequest="480" HeightRequest="480" HorizontalOptions="Start" VerticalOptions="End"
+             TranslationX="-200" TranslationY="200">
+        <Ellipse.Fill>
+            <RadialGradientBrush Center="0.5,0.5" Radius="0.5">
+                <GradientStop Color="#5578B4F2" Offset="0.0" />
+                <GradientStop Color="#2478B4F2" Offset="0.5" />
+                <GradientStop Color="#0078B4F2" Offset="1.0" />
+            </RadialGradientBrush>
+        </Ellipse.Fill>
+    </Ellipse>
+</Grid>

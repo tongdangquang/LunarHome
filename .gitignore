@@ -1,0 +1,7 @@
+.toolchain/
+bin/
+obj/
+*.user
+.vs/
+artifacts/
+signing/

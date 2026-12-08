@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A9BD8"/>
+      <stop offset="0.55" stop-color="#0A8F94"/>
+      <stop offset="1" stop-color="#6C58D0"/>
+    </linearGradient>
+    <mask id="cut">
+      <rect width="456" height="456" fill="white"/>
+      <circle cx="262" cy="206" r="104" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="218" cy="228" r="118" fill="url(#moon)" mask="url(#cut)"/>
+</svg>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LunarHome.Controls"
+             xmlns:vm="clr-namespace:LunarHome.ViewModels"
+             x:Class="LunarHome.Views.DayDetailPage"
+             x:DataType="vm:DayDetailViewModel">
+
+    <Grid>
+        <controls:AuroraBackground />
+        <ScrollView SafeAreaEdges="Container">
+            <VerticalStackLayout x:Name="Root" Padding="{StaticResource PagePadding}" Spacing="14">
+
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                    <Button Grid.Column="0" Text="‹" FontSize="22" Padding="0" WidthRequest="40" Command="{Binding BackCommand}" />
+                    <Label Grid.Column="1" Text="Chi tiết ngày" Style="{StaticResource HeadlineLabel}" VerticalOptions="Center" HorizontalTextAlignment="Center" />
+                    <Button Grid.Column="2" Text="←" Padding="0" WidthRequest="40" Command="{Binding PreviousDayCommand}" />
+                    <Button Grid.Column="3" Text="→" Padding="0" WidthRequest="40" Command="{Binding NextDayCommand}" />
+                </Grid>
+
+                <!-- Hero -->
+                <controls:GlassCard>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label Text="{Binding Day.WeekdayLine}" Style="{StaticResource CaptionLabel}" />
+                            <Label Text="{Binding Day.SolarLine}" Style="{StaticResource HeadlineLabel}" />
+                            <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
+                                <Label Text="{Binding Day.LunarDay}" Style="{StaticResource DisplayLabel}" TextColor="{StaticResource Aqua}" />
+                                <Label Text="{Binding Day.LunarMonthLine}" Style="{StaticResource BodyLabel}" VerticalOptions="End" Margin="0,0,0,14" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Day.EventLine}" TextColor="{StaticResource Lavender}" IsVisible="{Binding Day.HasEvent}" />
+                        </VerticalStackLayout>
+                        <controls:MoonView Grid.Column="1" Elongation="{Binding MoonElongation}" PixelSize="220" WidthRequest="92" HeightRequest="92" VerticalOptions="Center" />
+                    </Grid>
+                </controls:GlassCard>
+
+                <!-- Calculated data -->
+                <Label Text="TÍNH TOÁN THIÊN VĂN" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                <controls:GlassCard>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Âm lịch" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.LunarFullLine}" /></Grid>
+                        <BoxView Style="{StaticResource GlassDivider}" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Can Chi ngày" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.DayCanChi}" /></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Can Chi tháng" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.MonthCanChi}" /></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Can Chi năm" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.YearCanChi}" /></Grid>
+                        <BoxView Style="{StaticResource GlassDivider}" />
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Tiết khí" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.SolarTermDisplay}" /></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><Label Text="Pha trăng" Style="{StaticResource BodyLabel}" /><Label Grid.Column="1" Text="{Binding Day.MoonLine}" /></Grid>
+                    </VerticalStackLayout>
+                </controls:GlassCard>
+                <Label Text="Ngày âm lịch, tiết khí, pha trăng tính từ thiên văn (múi giờ UTC+7). Can Chi tháng theo tháng âm lịch." Style="{StaticResource CaptionLabel}" Margin="8,-6,8,0" />
+
+                <!-- Traditional -->
+                <Label Text="THEO TRUYỀN THỐNG" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />
+                <controls:GlassCard>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Giờ hoàng đạo" Style="{StaticResource HeadlineLabel}" />
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="0" Grid.Column="0"><Label Text="{Binding AuspiciousHours[0]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="0" Grid.Column="1"><Label Text="{Binding AuspiciousHours[1]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="1" Grid.Column="0"><Label Text="{Binding AuspiciousHours[2]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="1" Grid.Column="1"><Label Text="{Binding AuspiciousHours[3]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="2" Grid.Column="0"><Label Text="{Binding AuspiciousHours[4]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                            <Border Style="{StaticResource GlassChip}" Grid.Row="2" Grid.Column="1"><Label Text="{Binding AuspiciousHours[5]}" FontSize="13" HorizontalTextAlignment="Center" /></Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </controls:GlassCard>
+                <Label Text="Giờ hoàng đạo xác định theo bảng quy tắc truyền thống từ Chi của ngày; đây là diễn giải văn hóa, không phải kết quả thiên văn." Style="{StaticResource CaptionLabel}" Margin="8,-6,8,0" />
+
+                <Button Text="Về hôm nay" Command="{Binding TodayCommand}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+
+
+

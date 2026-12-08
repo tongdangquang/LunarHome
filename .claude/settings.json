@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Force d:\\\\QUANGTD\\\\amlich | Select-Object Name,Mode,Length; \"--- dotnet sdks\"; dotnet --list-sdks; \"--- workloads\"; dotnet workload list; \"--- java\"; java -version 2>&1; \"--- adb\"; Get-Command adb -ErrorAction SilentlyContinue | Select-Object Source; \"--- ANDROID env\"; $env:ANDROID_HOME; $env:ANDROID_SDK_ROOT; $env:JAVA_HOME)",
+      "WebSearch"
+    ]
+  }
+}
