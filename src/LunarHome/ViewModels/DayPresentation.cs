@@ -37,7 +37,7 @@ public sealed record DayPresentation(
             d.DayCanChi.ToString(),
             d.MonthCanChi.ToString(),
             d.YearCanChi.ToString(),
-            $"{l.Day} {monthName.ToLowerInvariant()} năm {d.YearCanChi}",
+            $"{l.Day} t{monthName[1..]} năm {d.YearCanChi}", // "Tháng Mười Một" -> "tháng Mười Một"
             d.SolarTerm is { } t ? $"Bắt đầu tiết {t.Name}" : null,
             $"{d.Moon.Name} · {d.Moon.Illumination:P0}",
             events.Length > 0 ? string.Join(" · ", events) : null,

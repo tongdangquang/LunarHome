@@ -37,9 +37,22 @@ public class MoonView : Grid
         set => SetValue(PixelSizeProperty, value);
     }
 
+    public static readonly BindableProperty ShowBorderProperty = BindableProperty.Create(
+        nameof(ShowBorder), typeof(bool), typeof(MoonView), true,
+        propertyChanged: (b, _, n) => ((MoonView)b)._sky.StrokeThickness = (bool)n ? 1 : 0);
+
+    /// <summary>Whether the thin light outline around the night-sky disc is drawn.</summary>
+    public bool ShowBorder
+    {
+        get => (bool)GetValue(ShowBorderProperty);
+        set => SetValue(ShowBorderProperty, value);
+    }
+
+    private readonly Ellipse _sky;
+
     public MoonView()
     {
-        var sky = new Ellipse
+        var sky = _sky = new Ellipse
         {
             Scale = 0.93,
             Fill = new RadialGradientBrush(new GradientStopCollection

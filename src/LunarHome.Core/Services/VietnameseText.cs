@@ -10,7 +10,7 @@ public static class VietnameseText
         { "Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy" };
 
     private static readonly string[] LunarMonthNames =
-        { "Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Một", "Chạp" };
+        { "Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Mười Một", "Chạp" };
 
     public static string Weekday(DayOfWeek d) => Weekdays[(int)d];
 

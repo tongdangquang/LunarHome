@@ -13,7 +13,7 @@ public sealed record AppSettings
     public bool ShowSolarTerm { get; init; } = true;
 
     public WidgetBackgroundStyle BackgroundStyle { get; init; } = WidgetBackgroundStyle.Glass;
-    /// <summary>Widget glass opacity, percent (40..100).</summary>
+    /// <summary>Widget glass opacity, percent (0..100).</summary>
     public int WidgetOpacityPercent { get; init; } = 100;
 
     public GregorianDateFormat GregorianFormat { get; init; } = GregorianDateFormat.DayMonth;

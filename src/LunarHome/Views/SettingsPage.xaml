@@ -75,7 +75,7 @@
                                 </Border>
                             </Grid>
                             <Label Text="{Binding OpacityLabel}" Style="{StaticResource BodyLabel}" Margin="0,8,0,0" />
-                            <Slider Minimum="40" Maximum="100" Value="{Binding OpacityPercent}" />
+                            <Slider Minimum="0" Maximum="100" Value="{Binding OpacityPercent}" />
                         </VerticalStackLayout>
                     </controls:GlassCard>
                     <Label Text="Thay đổi được lưu tự động và áp dụng ngay cho widget trên màn hình chính." Style="{StaticResource CaptionLabel}" Margin="8,-6,8,0" />

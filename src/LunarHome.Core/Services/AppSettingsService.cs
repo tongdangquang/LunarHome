@@ -29,7 +29,7 @@ public sealed class AppSettingsService : ISettingsService
             Put("showMoon", s.ShowMoonPhase);
             Put("showSolarTerm", s.ShowSolarTerm);
             _store.Set(Prefix + "bg", ((int)s.BackgroundStyle).ToString());
-            _store.Set(Prefix + "opacity", Math.Clamp(s.WidgetOpacityPercent, 40, 100).ToString());
+            _store.Set(Prefix + "opacity", Math.Clamp(s.WidgetOpacityPercent, 0, 100).ToString());
             _store.Set(Prefix + "gregFmt", ((int)s.GregorianFormat).ToString());
             _store.Set(Prefix + "lunarFmt", ((int)s.LunarFormat).ToString());
         }
@@ -48,7 +48,7 @@ public sealed class AppSettingsService : ISettingsService
             ShowMoonPhase = Bool("showMoon", d.ShowMoonPhase),
             ShowSolarTerm = Bool("showSolarTerm", d.ShowSolarTerm),
             BackgroundStyle = Enum<WidgetBackgroundStyle>("bg", d.BackgroundStyle),
-            WidgetOpacityPercent = Math.Clamp(Int("opacity", d.WidgetOpacityPercent), 40, 100),
+            WidgetOpacityPercent = Math.Clamp(Int("opacity", d.WidgetOpacityPercent), 0, 100),
             GregorianFormat = Enum<GregorianDateFormat>("gregFmt", d.GregorianFormat),
             LunarFormat = Enum<LunarDateFormat>("lunarFmt", d.LunarFormat),
         };

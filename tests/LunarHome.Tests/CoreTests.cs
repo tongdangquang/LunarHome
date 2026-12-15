@@ -256,11 +256,13 @@ public class SettingsAndWidgetTests
         Assert.True(svc.Current.ShowCanChi);
         int fired = 0;
         svc.Changed += (_, _) => fired++;
-        svc.Save(svc.Current with { ShowCanChi = false, WidgetOpacityPercent = 10, BackgroundStyle = Core.Enums.WidgetBackgroundStyle.Lavender });
+        svc.Save(svc.Current with { ShowCanChi = false, WidgetOpacityPercent = 0, BackgroundStyle = Core.Enums.WidgetBackgroundStyle.Lavender });
         Assert.False(svc.Current.ShowCanChi);
-        Assert.Equal(40, svc.Current.WidgetOpacityPercent); // clamped
+        Assert.Equal(0, svc.Current.WidgetOpacityPercent); // 0% is allowed
         Assert.Equal(Core.Enums.WidgetBackgroundStyle.Lavender, svc.Current.BackgroundStyle);
         Assert.Equal(1, fired);
+        svc.Save(svc.Current with { WidgetOpacityPercent = -5 });
+        Assert.Equal(0, svc.Current.WidgetOpacityPercent); // clamped
     }
 
     [Fact]
