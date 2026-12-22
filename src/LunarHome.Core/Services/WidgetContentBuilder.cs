@@ -13,8 +13,6 @@ public sealed record WidgetContent(
     string? CanChiDay,
     string? CanChiMonthYear,
     string? CanChiShort,
-    string? SolarTerm,
-    string? Event,
     bool ShowMoon,
     MoonPhaseKind MoonKind,
     double MoonIllumination,
@@ -29,7 +27,7 @@ public static class WidgetContentBuilder
             ? $"Tháng {day.MonthCanChi} · Năm {day.YearCanChi}"
             : null;
 
-        var ev = day.Events.OrderBy(e => e.Kind).FirstOrDefault();
+        // Holidays/commemorations and solar terms are intentionally not shown on the widget (only in the app).
         return new WidgetContent(
             Date: day.Solar,
             LunarDay: l.Day.ToString(),
@@ -39,8 +37,6 @@ public static class WidgetContentBuilder
             CanChiDay: s.ShowCanChi ? $"Ngày {day.DayCanChi}" : null,
             CanChiMonthYear: canChiMonthYear,
             CanChiShort: s.ShowCanChi ? $"{day.DayCanChi} · {day.MonthCanChi} · {day.YearCanChi}" : null,
-            SolarTerm: s.ShowSolarTerm && day.SolarTerm is { } t ? $"Tiết {t.Name}" : null,
-            Event: s.ShowSolarTerm ? ev?.Name : null,
             ShowMoon: s.ShowMoonPhase,
             MoonKind: day.Moon.Kind,
             MoonIllumination: day.Moon.Illumination,

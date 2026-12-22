@@ -25,10 +25,7 @@
                             <BoxView Style="{StaticResource GlassDivider}" />
                             <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Can Chi" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowCanChi}" /></Grid>
                             <BoxView Style="{StaticResource GlassDivider}" />
-                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Pha trăng" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowMoonPhase}" /></Grid>
-                            <BoxView Style="{StaticResource GlassDivider}" />
-                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Tiết khí / ngày lễ" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowSolarTerm}" /></Grid>
-                        </VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,10"><Label Text="Pha trăng" VerticalOptions="Center" /><Switch Grid.Column="1" IsToggled="{Binding ShowMoonPhase}" /></Grid>                        </VerticalStackLayout>
                     </controls:GlassCard>
 
                     <Label Text="ĐỊNH DẠNG NGÀY" Style="{StaticResource SectionLabel}" Margin="8,6,0,-6" />

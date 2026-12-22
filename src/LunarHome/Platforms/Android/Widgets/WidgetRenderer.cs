@@ -64,7 +64,7 @@ internal static class WidgetRenderer
         SetText(views, Res.Id.gregorian, content.Gregorian);
         SetText(views, Res.Id.canchi_day, row ? content.CanChiShort : content.CanChiDay);
         SetText(views, Res.Id.canchi_my, row ? null : content.CanChiMonthYear);
-        SetText(views, Res.Id.extra, content.Event ?? content.SolarTerm);
+        views.SetViewVisibility(Res.Id.extra, ViewStates.Gone); // no extra line (holiday / solar term) on the widget
 
         if (content.ShowMoon)
         {

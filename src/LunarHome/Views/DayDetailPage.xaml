@@ -20,18 +20,31 @@
 
                 <!-- Hero -->
                 <controls:GlassCard>
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
-                            <Label Text="{Binding Day.WeekdayLine}" Style="{StaticResource CaptionLabel}" />
-                            <Label Text="{Binding Day.SolarLine}" Style="{StaticResource HeadlineLabel}" />
-                            <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
-                                <Label Text="{Binding Day.LunarDay}" Style="{StaticResource DisplayLabel}" TextColor="{StaticResource Aqua}" />
-                                <Label Text="{Binding Day.LunarMonthLine}" Style="{StaticResource BodyLabel}" VerticalOptions="End" Margin="0,0,0,14" />
-                            </HorizontalStackLayout>
-                            <Label Text="{Binding Day.EventLine}" TextColor="{StaticResource Lavender}" IsVisible="{Binding Day.HasEvent}" />
-                        </VerticalStackLayout>
-                        <controls:MoonView Grid.Column="1" Elongation="{Binding MoonElongation}" PixelSize="220" ShowBorder="False" WidthRequest="92" HeightRequest="92" VerticalOptions="Center" />
-                    </Grid>
+                    <VerticalStackLayout Spacing="14">
+                        <!-- Top: weekday + solar date on the left, Moon on the right (Moon top = weekday top). -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Start">
+                                <Label Text="{Binding Day.WeekdayLine}" Style="{StaticResource CaptionLabel}" />
+                                <Label Text="{Binding Day.SolarLine}" Style="{StaticResource HeadlineLabel}" LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                            <controls:MoonView Grid.Column="1" Elongation="{Binding MoonElongation}" PixelSize="200" ShowBackdrop="False" WidthRequest="76" HeightRequest="76" VerticalOptions="Start" />
+                        </Grid>
+
+                        <BoxView Style="{StaticResource GlassDivider}" />
+
+                        <!-- Bottom: lunar day big, month + year stacked next to it (wraps, never overlaps). -->
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <Label Text="{Binding Day.LunarDay}" Style="{StaticResource DisplayLabel}" TextColor="{StaticResource Aqua}" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Day.LunarMonthName}" Style="{StaticResource HeadlineLabel}" />
+                                <Label Text="{Binding Day.LunarYearLine}" Style="{StaticResource CaptionLabel}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Border Style="{StaticResource GlassChip}" HorizontalOptions="Start" IsVisible="{Binding Day.HasEvent}">
+                            <Label Text="{Binding Day.EventLine}" TextColor="{StaticResource Lavender}" FontSize="14" />
+                        </Border>
+                    </VerticalStackLayout>
                 </controls:GlassCard>
 
                 <!-- Calculated data -->

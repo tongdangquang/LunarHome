@@ -6,8 +6,7 @@ using LunarHome.Services;
 
 namespace LunarHome.ViewModels;
 
-[QueryProperty(nameof(DateText), "date")]
-public sealed partial class DayDetailViewModel : ObservableObject
+public sealed partial class DayDetailViewModel : ObservableObject, IQueryAttributable
 {
     private readonly ILunarCalendarService _calendar;
     private readonly IAppNavigator _navigator;
@@ -21,15 +20,14 @@ public sealed partial class DayDetailViewModel : ObservableObject
         Load();
     }
 
-    public string DateText
+    // Trim-safe replacement for [QueryProperty]: Shell passes the route query ("?date=yyyy-MM-dd") here.
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        set
+        if (query.TryGetValue("date", out var raw) &&
+            DateOnly.TryParseExact(raw?.ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
         {
-            if (DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
-            {
-                _date = d;
-                Load();
-            }
+            _date = d;
+            Load();
         }
     }
 

@@ -26,6 +26,16 @@
 		<AndroidUseAapt2>true</AndroidUseAapt2>
 		<RuntimeIdentifier>android-arm64</RuntimeIdentifier>
 		<RunAOTCompilation>false</RunAOTCompilation>
+
+		<!-- Size: shrink Java with R8, trim .NET assemblies fully, drop unused framework strings, keep only en/vi resources. -->
+		<AndroidLinkTool>r8</AndroidLinkTool>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+		<UseSystemResourceKeys>true</UseSystemResourceKeys>
+		<DebuggerSupport>false</DebuggerSupport>
+		<EventSourceSupport>false</EventSourceSupport>
+		<AndroidAapt2LinkExtraArgs>-c en,vi</AndroidAapt2LinkExtraArgs>
+		<DebugType>none</DebugType>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -39,7 +49,7 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" Condition="'$(Configuration)' == 'Debug'" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -37,15 +37,15 @@ public class MoonView : Grid
         set => SetValue(PixelSizeProperty, value);
     }
 
-    public static readonly BindableProperty ShowBorderProperty = BindableProperty.Create(
-        nameof(ShowBorder), typeof(bool), typeof(MoonView), true,
-        propertyChanged: (b, _, n) => ((MoonView)b)._sky.StrokeThickness = (bool)n ? 1 : 0);
+    public static readonly BindableProperty ShowBackdropProperty = BindableProperty.Create(
+        nameof(ShowBackdrop), typeof(bool), typeof(MoonView), true,
+        propertyChanged: (b, _, n) => ((MoonView)b)._sky.IsVisible = (bool)n);
 
-    /// <summary>Whether the thin light outline around the night-sky disc is drawn.</summary>
-    public bool ShowBorder
+    /// <summary>Whether the dark night-sky disc (and its outline) is drawn behind the Moon. False = Moon only, no border.</summary>
+    public bool ShowBackdrop
     {
-        get => (bool)GetValue(ShowBorderProperty);
-        set => SetValue(ShowBorderProperty, value);
+        get => (bool)GetValue(ShowBackdropProperty);
+        set => SetValue(ShowBackdropProperty, value);
     }
 
     private readonly Ellipse _sky;

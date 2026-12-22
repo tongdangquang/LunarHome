@@ -22,6 +22,8 @@ public sealed record DayPresentation(
 {
     public bool HasEvent => EventLine is not null;
     public string SolarTermDisplay => SolarTermLine ?? "Không có tiết khí mới";
+    public string LunarMonthName => VietnameseText.LunarMonth(Day.Lunar, LunarDateFormat.MonthName);
+    public string LunarYearLine => $"năm {YearCanChi}";
 
     public static DayPresentation From(DayInfo d)
     {
