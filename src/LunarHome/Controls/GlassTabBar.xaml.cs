@@ -32,7 +32,7 @@ public partial class GlassTabBar : GlassCard
             bool on = i == SelectedIndex;
             tabs[i].Background = on ? selectedBrush : new SolidColorBrush(Colors.Transparent);
             tabs[i].StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = new CornerRadius(22) };
-            labels[i].TextColor = on ? (Color)Application.Current.Resources["MidnightBlue"] : secondary;
+            labels[i].TextColor = on ? (Color)Application.Current.Resources["Ink"] : secondary;
         }
     }
 

@@ -39,7 +39,7 @@ public partial class SettingsPage : ContentPage
         foreach (var (style, border) in _swatches)
         {
             bool on = style == _vm.BackgroundStyle;
-            border.Stroke = on ? new SolidColorBrush(Color.FromArgb("#63D9C6")) : new SolidColorBrush(Color.FromArgb("#599FB8D4"));
+            border.Stroke = on ? new SolidColorBrush(Color.FromArgb("#000000")) : new SolidColorBrush(Color.FromArgb("#599A9A9A"));
             border.StrokeThickness = on ? 2.5 : 1.5;
         }
     }

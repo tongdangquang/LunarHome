@@ -27,7 +27,7 @@ public class GlassCard : Border
         this.SetDynamicResource(StrokeProperty, "GlassStrokeBrush");
         Shadow = new Shadow
         {
-            Brush = new SolidColorBrush(Color.FromArgb("#3A3F6FA0")),
+            Brush = new SolidColorBrush(Color.FromArgb("#33000000")),
             Offset = new Point(0, 6),
             Radius = 18,
             Opacity = 0.55f,

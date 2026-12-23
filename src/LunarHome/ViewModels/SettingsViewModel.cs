@@ -50,10 +50,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     public IReadOnlyList<Option<WidgetBackgroundStyle>> BackgroundStyles { get; } = new[]
     {
         new Option<WidgetBackgroundStyle>("Kính trắng", WidgetBackgroundStyle.Glass),
-        new Option<WidgetBackgroundStyle>("Cực quang", WidgetBackgroundStyle.Aurora),
-        new Option<WidgetBackgroundStyle>("Nửa đêm", WidgetBackgroundStyle.Midnight),
-        new Option<WidgetBackgroundStyle>("Ngọc lục bảo", WidgetBackgroundStyle.Emerald),
-        new Option<WidgetBackgroundStyle>("Oải hương", WidgetBackgroundStyle.Lavender),
+        new Option<WidgetBackgroundStyle>("Xám nhạt", WidgetBackgroundStyle.Aurora),
+        new Option<WidgetBackgroundStyle>("Trắng", WidgetBackgroundStyle.Midnight),
+        new Option<WidgetBackgroundStyle>("Xám trăng", WidgetBackgroundStyle.Emerald),
+        new Option<WidgetBackgroundStyle>("Xám", WidgetBackgroundStyle.Lavender),
     };
 
     [ObservableProperty] private bool _showLunarMonth;

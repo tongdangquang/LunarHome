@@ -34,7 +34,7 @@
 
                         <!-- Bottom: lunar day big, month + year stacked next to it (wraps, never overlaps). -->
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
-                            <Label Text="{Binding Day.LunarDay}" Style="{StaticResource DisplayLabel}" TextColor="{StaticResource Aqua}" VerticalOptions="Center" />
+                            <Label Text="{Binding Day.LunarDay}" Style="{StaticResource DisplayLabel}" TextColor="{StaticResource Ink}" VerticalOptions="Center" />
                             <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                                 <Label Text="{Binding Day.LunarMonthName}" Style="{StaticResource HeadlineLabel}" />
                                 <Label Text="{Binding Day.LunarYearLine}" Style="{StaticResource CaptionLabel}" />
@@ -42,7 +42,7 @@
                         </Grid>
 
                         <Border Style="{StaticResource GlassChip}" HorizontalOptions="Start" IsVisible="{Binding Day.HasEvent}">
-                            <Label Text="{Binding Day.EventLine}" TextColor="{StaticResource Lavender}" FontSize="14" />
+                            <Label Text="{Binding Day.EventLine}" TextColor="{StaticResource TextSecondary}" FontSize="14" />
                         </Border>
                     </VerticalStackLayout>
                 </controls:GlassCard>

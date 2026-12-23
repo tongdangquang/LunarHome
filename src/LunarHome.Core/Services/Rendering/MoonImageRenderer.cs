@@ -89,7 +89,7 @@ public static class MoonImageRenderer
                 double discA = Math.Clamp((1 - r) * radius + 0.5, 0, 1);
                 if (discA <= 0)
                 {
-                    if (glowA > 0.002) pixels[py * size + px] = Pack(glowA, 205, 228, 255);
+                    if (glowA > 0.002) pixels[py * size + px] = Pack(glowA, 225, 225, 225);
                     continue;
                 }
 
@@ -100,26 +100,22 @@ public static class MoonImageRenderer
 
                 int idx = py * size + px;
                 double albedo = surface.Albedo[idx];
-                double mare = surface.Mare[idx];
                 double limb = 0.88 + 0.12 * nz;
 
                 double lit = albedo * shade * limb * 1.28;
                 double dark = albedo * Earthshine;
                 double v = Math.Min(1.0, lit + dark * (1 - shade));
 
-                // subtle colour: maria slightly cooler, highlands slightly warmer; earthshine bluish
-                double rC = v * (0.98 - 0.05 * mare) + (1 - shade) * 0.006;
-                double gC = v * (0.985 - 0.02 * mare) + (1 - shade) * 0.012;
-                double bC = v * (1.0) + (1 - shade) * 0.03;
-                int R = ToByte(rC), G = ToByte(gC), B = ToByte(bC);
+                // Pure neutral grey (no colour cast): R = G = B.
+                int R = ToByte(v), G = R, B = R;
 
                 double outA = discA + glowA * (1 - discA);
                 if (discA < 1 && glowA > 0)
                 {
                     double gw = glowA * (1 - discA);
-                    R = (int)((R * discA + 205 * gw) / outA);
-                    G = (int)((G * discA + 228 * gw) / outA);
-                    B = (int)((B * discA + 255 * gw) / outA);
+                    R = (int)((R * discA + 225 * gw) / outA);
+                    G = R;
+                    B = R;
                 }
                 pixels[idx] = Pack(outA, R, G, B);
             }

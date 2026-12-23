@@ -40,7 +40,7 @@
                                 <Label Grid.Column="3" Text="T5" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
                                 <Label Grid.Column="4" Text="T6" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
                                 <Label Grid.Column="5" Text="T7" Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
-                                <Label Grid.Column="6" Text="CN" Style="{StaticResource CaptionLabel}" TextColor="{StaticResource Lavender}" HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="6" Text="CN" Style="{StaticResource CaptionLabel}" TextColor="{StaticResource MoonGray}" HorizontalTextAlignment="Center" />
                             </Grid>
 
                             <FlexLayout x:Name="DayGrid" Wrap="Wrap" Direction="Row" JustifyContent="Start"
@@ -59,7 +59,7 @@
                                                         <Setter Property="StrokeThickness" Value="1" />
                                                     </DataTrigger>
                                                     <DataTrigger TargetType="Border" Binding="{Binding IsToday}" Value="True">
-                                                        <Setter Property="Stroke" Value="{StaticResource Aqua}" />
+                                                        <Setter Property="Stroke" Value="{StaticResource Ink}" />
                                                         <Setter Property="StrokeThickness" Value="1.5" />
                                                     </DataTrigger>
                                                 </Border.Triggers>
@@ -68,16 +68,16 @@
                                                            FontFamily="OpenSansSemibold" FontSize="17">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsSunday}" Value="True">
-                                                                <Setter Property="TextColor" Value="{StaticResource Lavender}" />
+                                                                <Setter Property="TextColor" Value="{StaticResource MoonGray}" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsHoliday}" Value="True">
-                                                                <Setter Property="TextColor" Value="{StaticResource Lavender}" />
+                                                                <Setter Property="TextColor" Value="{StaticResource MoonGray}" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsOtherMonth}" Value="True">
                                                                 <Setter Property="Opacity" Value="0.35" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                                                <Setter Property="TextColor" Value="{StaticResource MidnightBlue}" />
+                                                                <Setter Property="TextColor" Value="{StaticResource Ink}" />
                                                             </DataTrigger>
                                                         </Label.Triggers>
                                                     </Label>
@@ -85,19 +85,19 @@
                                                            TextColor="{StaticResource TextTertiary}">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsSpecialLunar}" Value="True">
-                                                                <Setter Property="TextColor" Value="{StaticResource Aqua}" />
+                                                                <Setter Property="TextColor" Value="{StaticResource Ink}" />
                                                                 <Setter Property="FontFamily" Value="OpenSansSemibold" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsOtherMonth}" Value="True">
                                                                 <Setter Property="Opacity" Value="0.35" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                                                <Setter Property="TextColor" Value="#0A5A66" />
+                                                                <Setter Property="TextColor" Value="{StaticResource Ink}" />
                                                             </DataTrigger>
                                                         </Label.Triggers>
                                                     </Label>
                                                     <BoxView HeightRequest="4" WidthRequest="4" CornerRadius="2" HorizontalOptions="Center"
-                                                             Color="{StaticResource Lavender}" Opacity="{Binding EventDotOpacity}" Margin="0,1,0,0" />
+                                                             Color="{StaticResource Ink}" Opacity="{Binding EventDotOpacity}" Margin="0,1,0,0" />
                                                 </VerticalStackLayout>
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer Tapped="OnDayTapped" />
@@ -126,7 +126,7 @@
                                 <Label Text="{Binding Selected.SolarLine}" Style="{StaticResource BodyLabel}" />
                                 <Label Text="{Binding Selected.LunarMonthLine}" Style="{StaticResource BodyLabel}" />
                                 <Label Text="{Binding Selected.DayCanChi, StringFormat='Ngày {0}'}" Style="{StaticResource CaptionLabel}" />
-                                <Label Text="{Binding Selected.EventLine}" TextColor="{StaticResource Lavender}" FontSize="13"
+                                <Label Text="{Binding Selected.EventLine}" TextColor="{StaticResource TextSecondary}" FontSize="13"
                                        IsVisible="{Binding Selected.HasEvent}" />
                             </VerticalStackLayout>
                             <Label Grid.Column="2" Text="›" FontSize="28" VerticalOptions="Center" TextColor="{StaticResource TextTertiary}" />

@@ -45,29 +45,29 @@
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Kiểu nền" Style="{StaticResource BodyLabel}" />
                             <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="8">
-                                <Border Grid.Column="0" x:Name="SwatchGlass" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                <Border Grid.Column="0" x:Name="SwatchGlass" HeightRequest="52" StrokeThickness="1.5" Stroke="#599A9A9A">
                                     <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#CFE3F5" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#DADADA" Offset="1" /></LinearGradientBrush></Border.Background>
                                     <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Glass}" /></Border.GestureRecognizers>
                                 </Border>
-                                <Border Grid.Column="1" x:Name="Swatch0" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                <Border Grid.Column="1" x:Name="Swatch0" HeightRequest="52" StrokeThickness="1.5" Stroke="#599A9A9A">
                                     <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#063A58" Offset="0" /><GradientStop Color="#087F83" Offset="0.55" /><GradientStop Color="#9D8AE8" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#EBEBEB" Offset="0" /><GradientStop Color="#D3D3D3" Offset="1" /></LinearGradientBrush></Border.Background>
                                     <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Aurora}" /></Border.GestureRecognizers>
                                 </Border>
-                                <Border Grid.Column="2" x:Name="Swatch1" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                <Border Grid.Column="2" x:Name="Swatch1" HeightRequest="52" StrokeThickness="1.5" Stroke="#599A9A9A">
                                     <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#071A35" Offset="0" /><GradientStop Color="#10243A" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#F2F2F2" Offset="1" /></LinearGradientBrush></Border.Background>
                                     <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Midnight}" /></Border.GestureRecognizers>
                                 </Border>
-                                <Border Grid.Column="3" x:Name="Swatch2" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                <Border Grid.Column="3" x:Name="Swatch2" HeightRequest="52" StrokeThickness="1.5" Stroke="#599A9A9A">
                                     <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#06403F" Offset="0" /><GradientStop Color="#087F83" Offset="0.6" /><GradientStop Color="#63D9C6" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#C9C9C9" Offset="0" /><GradientStop Color="#ABABAB" Offset="1" /></LinearGradientBrush></Border.Background>
                                     <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Emerald}" /></Border.GestureRecognizers>
                                 </Border>
-                                <Border Grid.Column="4" x:Name="Swatch3" HeightRequest="52" StrokeThickness="1.5" Stroke="#599FB8D4">
+                                <Border Grid.Column="4" x:Name="Swatch3" HeightRequest="52" StrokeThickness="1.5" Stroke="#599A9A9A">
                                     <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1B1646" Offset="0" /><GradientStop Color="#5A47B8" Offset="0.6" /><GradientStop Color="#9D8AE8" Offset="1" /></LinearGradientBrush></Border.Background>
+                                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#A6A6A6" Offset="0" /><GradientStop Color="#8C8C8C" Offset="1" /></LinearGradientBrush></Border.Background>
                                     <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBackgroundCommand}" CommandParameter="{x:Static enums:WidgetBackgroundStyle.Lavender}" /></Border.GestureRecognizers>
                                 </Border>
                             </Grid>

@@ -43,7 +43,7 @@
                     android:fontFamily="sans-serif-light"
                     android:includeFontPadding="false"
                     android:text="29"
-                    android:textColor="#0B2447"
+                    android:textColor="#000000"
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
@@ -54,7 +54,7 @@
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:text="Tháng Mười"
-                    android:textColor="#2C4A6B"
+                    android:textColor="#000000"
                     android:textSize="10sp" />
             </LinearLayout>
 
@@ -64,7 +64,7 @@
                 android:layout_height="30dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
-                android:background="#330B2447"
+                android:background="#33000000"
                 android:importantForAccessibility="no" />
 
             <LinearLayout
@@ -86,7 +86,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:text="Thứ ba"
-                        android:textColor="#0B2447"
+                        android:textColor="#000000"
                         android:textSize="14sp" />
 
                     <TextView
@@ -99,7 +99,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:text="8 tháng 12"
-                        android:textColor="#35506E"
+                        android:textColor="#000000"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -112,7 +112,7 @@
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:text="Bính Thìn · Kỷ Hợi · Bính Ngọ"
-                    android:textColor="#066B6F"
+                    android:textColor="#000000"
                     android:textSize="11sp" />
 
                 <TextView
@@ -123,7 +123,7 @@
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:text=""
-                    android:textColor="#5A48B8"
+                    android:textColor="#000000"
                     android:textSize="10sp" />
 
                 <TextView

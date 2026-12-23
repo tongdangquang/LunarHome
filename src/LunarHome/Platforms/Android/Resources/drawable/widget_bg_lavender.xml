@@ -1,45 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Liquid Glass approximation for RemoteViews (no real backdrop blur is possible):
-     1 translucent body gradient, 2-3 soft luminous light pools, 4 top sheen, 5-6 double luminous border. -->
+<!-- Monochrome liquid-glass approximation for RemoteViews: mid grey body, soft light pool, top sheen, light border (black text on top). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="28dp" />
             <gradient android:type="linear" android:angle="315"
-                android:startColor="#E64C3FA3" android:centerColor="#E6302B78" android:endColor="#E6130F3A" />
+                android:startColor="#F2A6A6A6" android:centerColor="#F2999999" android:endColor="#F28C8C8C" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="28dp" />
             <gradient android:type="radial" android:centerX="0.10" android:centerY="0.05" android:gradientRadius="80%p"
-                android:startColor="#559D8AE8" android:endColor="#0000" />
-        </shape>
-    </item>
-    <item>
-        <shape android:shape="rectangle">
-            <corners android:radius="28dp" />
-            <gradient android:type="radial" android:centerX="0.95" android:centerY="1.0" android:gradientRadius="70%p"
-                android:startColor="#3363D9C6" android:endColor="#0000" />
+                android:startColor="#26FFFFFF" android:endColor="#0000" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="28dp" />
             <gradient android:type="linear" android:angle="270" android:centerY="0.38"
-                android:startColor="#36FFFFFF" android:centerColor="#0AFFFFFF" android:endColor="#00FFFFFF" />
+                android:startColor="#30FFFFFF" android:centerColor="#08FFFFFF" android:endColor="#00FFFFFF" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="28dp" />
-            <stroke android:width="1dp" android:color="#5CFFFFFF" />
+            <stroke android:width="1dp" android:color="#4DFFFFFF" />
         </shape>
     </item>
     <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
         <shape android:shape="rectangle">
             <corners android:radius="27dp" />
-            <stroke android:width="1dp" android:color="#2663D9C6" />
+            <stroke android:width="1dp" android:color="#1F000000" />
         </shape>
     </item>
 </layer-list>

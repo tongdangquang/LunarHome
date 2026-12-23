@@ -6,7 +6,7 @@
     xmlns:views="clr-namespace:LunarHome.Views"
     Title="LunarHome"
     FlyoutBehavior="Disabled"
-    BackgroundColor="#F4F8FD">
+    BackgroundColor="#FFFFFF">
 
     <ShellContent Route="calendar" ContentTemplate="{DataTemplate views:CalendarPage}" />
     <ShellContent Route="moon" ContentTemplate="{DataTemplate views:MoonPage}" />

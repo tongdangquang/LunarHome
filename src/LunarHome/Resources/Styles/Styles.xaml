@@ -35,7 +35,7 @@
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="CharacterSpacing" Value="1.2" />
-        <Setter Property="TextColor" Value="{StaticResource Aqua}" />
+        <Setter Property="TextColor" Value="{StaticResource MoonGray}" />
     </Style>
 
     <!-- ============ SURFACES ============ -->
@@ -66,7 +66,7 @@
 
     <Style x:Key="GlassDivider" TargetType="BoxView">
         <Setter Property="HeightRequest" Value="1" />
-        <Setter Property="Color" Value="#1F0B2447" />
+        <Setter Property="Color" Value="#1F000000" />
         <Setter Property="HorizontalOptions" Value="Fill" />
     </Style>
 
@@ -85,14 +85,14 @@
     </Style>
 
     <Style TargetType="Switch">
-        <Setter Property="OnColor" Value="{StaticResource Emerald}" />
-        <Setter Property="ThumbColor" Value="{StaticResource Aqua}" />
+        <Setter Property="OnColor" Value="{StaticResource Ink}" />
+        <Setter Property="ThumbColor" Value="{StaticResource White}" />
     </Style>
 
     <Style TargetType="Slider">
-        <Setter Property="MinimumTrackColor" Value="{StaticResource Aqua}" />
-        <Setter Property="MaximumTrackColor" Value="#1F0B2447" />
-        <Setter Property="ThumbColor" Value="{StaticResource Emerald}" />
+        <Setter Property="MinimumTrackColor" Value="{StaticResource Ink}" />
+        <Setter Property="MaximumTrackColor" Value="#33000000" />
+        <Setter Property="ThumbColor" Value="{StaticResource Ink}" />
     </Style>
 
     <Style TargetType="ScrollView">

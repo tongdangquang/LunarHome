@@ -90,8 +90,8 @@ internal static class WidgetRenderer
 
     private sealed record Palette(string Primary, string Month, string Secondary, string Accent, string Extra, string Divider)
     {
-        public static readonly Palette Dark = new("#FFFFFF", "#C8DCEBFA", "#E6DCEBFA", "#63D9C6", "#B7A8F2", "#2ADCEBFA");
-        public static readonly Palette Glass = new("#0B2447", "#2C4A6B", "#35506E", "#066B6F", "#5A48B8", "#330B2447");
+        public static readonly Palette Dark = new("#000000", "#000000", "#000000", "#000000", "#000000", "#33000000");
+        public static readonly Palette Glass = new("#000000", "#000000", "#000000", "#000000", "#000000", "#33000000");
     }
 
     private static void SetText(RemoteViews views, int id, string? text)

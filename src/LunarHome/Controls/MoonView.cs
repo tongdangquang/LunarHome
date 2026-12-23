@@ -57,11 +57,11 @@ public class MoonView : Grid
             Scale = 0.93,
             Fill = new RadialGradientBrush(new GradientStopCollection
             {
-                new GradientStop(Color.FromArgb("#24426F"), 0f),
-                new GradientStop(Color.FromArgb("#0F2347"), 0.7f),
-                new GradientStop(Color.FromArgb("#08152E"), 1f),
+                new GradientStop(Color.FromArgb("#2B2B2B"), 0f),
+                new GradientStop(Color.FromArgb("#141414"), 0.7f),
+                new GradientStop(Color.FromArgb("#050505"), 1f),
             }, new Point(0.4, 0.35), 0.75),
-            Stroke = new SolidColorBrush(Color.FromArgb("#66FFFFFF")),
+            Stroke = new SolidColorBrush(Color.FromArgb("#59FFFFFF")),
             StrokeThickness = 1,
         };
         Children.Add(sky);
